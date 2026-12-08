@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G0233 â€” CLOCK ROOM | Horror Puzzle Game</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="game-shell" class="game-shell">
+    <!-- Atmospheric Global Overlays -->
+    <div class="vignette-overlay" aria-hidden="true"></div>
+    <div id="flicker-overlay" class="flicker-overlay" aria-hidden="true"></div>
+    <div id="danger-vignette" class="danger-vignette" aria-hidden="true"></div>
+
+    <!-- ================================================================
+         1. LOADING SCREEN
+         ================================================================ -->
+    <section id="screen-loading" class="screen active" aria-label="Loading Screen">
+      <div class="center-panel loading-panel">
+        <div class="emblem-clock" aria-hidden="true">
+          <div class="emblem-ring"></div>
+          <div class="emblem-hand hour"></div>
+          <div class="emblem-hand minute"></div>
+          <div class="emblem-pin"></div>
+        </div>
+        <p class="game-code">PROJECT G0233</p>
+        <h1 class="brand-title">CLOCK ROOM</h1>
+        <p id="loading-status" class="loading-status">Winding antique gears...</p>
+        <div class="loading-bar-track">
+          <div id="loading-bar-fill" class="loading-bar-fill"></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>
