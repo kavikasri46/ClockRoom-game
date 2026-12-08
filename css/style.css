@@ -718,3 +718,630 @@ input[type="range"] {
 .setting-toggle p {
   font-size: 0.78rem;
   color: var(--text-muted);
+}
+
+.toggle-switch {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+
+.settings-danger-zone {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.reset-msg {
+  font-size: 0.82rem;
+  color: #82d49b;
+}
+
+/* Credits */
+.credits-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.credit-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 14px;
+  background: rgba(12, 11, 13, 0.72);
+  border: 1px solid var(--border-muted);
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.credit-role {
+  color: var(--text-muted);
+}
+
+.credit-val {
+  color: var(--gold-bright);
+  font-weight: 600;
+  text-align: right;
+}
+
+/* ==========================================================================
+   8. GAMEPLAY HUD & WORKSPACE
+   ========================================================================== */
+
+.hud-bar {
+  width: 100%;
+  max-width: 1380px;
+  display: grid;
+  grid-template-columns: 1fr minmax(250px, 370px) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 16px;
+  background: rgba(15, 13, 14, 0.94);
+  border: 1px solid var(--border-gold);
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+  z-index: 20;
+}
+
+.hud-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hud-level-badge {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: rgba(143, 22, 27, 0.3);
+  border: 1px solid rgba(207, 42, 49, 0.55);
+  color: #f3c4c4;
+  white-space: nowrap;
+}
+
+.hud-title {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  color: var(--gold-bright);
+  line-height: 1.2;
+}
+
+.hud-subtitle {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.threat-box {
+  background: rgba(10, 9, 10, 0.85);
+  border: 1px solid rgba(143, 22, 27, 0.45);
+  border-radius: 8px;
+  padding: 7px 12px;
+}
+
+.threat-box.critical {
+  border-color: var(--crimson-bright);
+  box-shadow: 0 0 18px rgba(207, 42, 49, 0.35);
+}
+
+.threat-header {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  margin-bottom: 5px;
+}
+
+.threat-label {
+  color: #e4b5b5;
+  letter-spacing: 0.08em;
+}
+
+.threat-percent {
+  color: var(--gold-bright);
+  font-weight: 700;
+}
+
+.threat-bar-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: #1b1415;
+  overflow: hidden;
+}
+
+.threat-bar-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #5c7a48 0%, #c89b3c 50%, #cf2a31 100%);
+  transition: width 0.2s linear;
+}
+
+.hud-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hud-seals {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.seal-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  background: rgba(20, 16, 14, 0.8);
+  transition: all 0.25s ease;
+}
+
+.seal-dot.unlocked {
+  background: var(--gold-bright);
+  box-shadow: 0 0 10px rgba(231, 198, 117, 0.8);
+}
+
+.hud-timer {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  background: rgba(24, 20, 19, 0.9);
+  border: 1px solid var(--border-muted);
+  padding: 5px 10px;
+  border-radius: 6px;
+}
+
+/* Gameplay Main Split */
+.gameplay-stage {
+  width: 100%;
+  max-width: 1380px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 14px;
+  align-items: stretch;
+  z-index: 15;
+}
+
+.room-viewport {
+  position: relative;
+  background: #090809;
+  border: 1px solid var(--border-gold);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-deep);
+}
+
+#room-canvas {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 900 / 580;
+  display: block;
+  cursor: crosshair;
+}
+
+.room-helper-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  background: rgba(14, 12, 12, 0.96);
+  border-top: 1px solid var(--border-muted);
+}
+
+#clues-found-counter {
+  font-family: var(--font-mono);
+  color: var(--gold-bright);
+}
+
+/* Whisper & Intro Toasts */
+.whisper-banner {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 82%;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(18, 9, 10, 0.92);
+  border: 1px solid rgba(207, 42, 49, 0.65);
+  color: #f3c4c4;
+  font-style: italic;
+  font-size: 0.9rem;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+  z-index: 25;
+}
+
+.room-intro-toast {
+  position: absolute;
+  bottom: 48px;
+  left: 16px;
+  right: 16px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: rgba(12, 10, 11, 0.9);
+  border-left: 3px solid var(--gold);
+  color: var(--text-primary);
+  font-size: 0.88rem;
+  line-height: 1.45;
+  pointer-events: none;
+  z-index: 22;
+}
+
+/* Clue Examination Modal inside Room */
+.inspect-card {
+  position: absolute;
+  bottom: 52px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(460px, 92%);
+  background: linear-gradient(170deg, rgba(28, 21, 17, 0.97) 0%, rgba(12, 10, 11, 0.98) 100%);
+  border: 1px solid var(--gold);
+  border-radius: 10px;
+  padding: 16px 18px;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.92);
+  z-index: 30;
+  animation: fadeScreenIn 0.2s ease;
+}
+
+.inspect-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.inspect-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+}
+
+.btn-close-x {
+  background: transparent;
+  border: 1px solid var(--border-muted);
+  color: var(--text-muted);
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-close-x:hover {
+  color: var(--text-primary);
+  border-color: var(--gold);
+}
+
+.inspect-card h3 {
+  font-family: var(--font-serif);
+  color: var(--gold-bright);
+  margin-bottom: 6px;
+  font-size: 1.05rem;
+}
+
+.inspect-card p {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+/* Right Puzzle Sidebar */
+.puzzle-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.clock-panel,
+.journal-panel {
+  background: linear-gradient(170deg, rgba(22, 18, 16, 0.95) 0%, rgba(12, 11, 13, 0.97) 100%);
+  border: 1px solid var(--border-gold);
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75);
+}
+
+.clock-panel-header {
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.objective-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  color: var(--gold-bright);
+  background: rgba(200, 155, 60, 0.12);
+  border: 1px solid rgba(200, 155, 60, 0.35);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.clock-canvas-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+#clock-canvas {
+  width: 100%;
+  max-width: 265px;
+  height: auto;
+  cursor: grab;
+  touch-action: none;
+}
+
+#clock-canvas:active {
+  cursor: grabbing;
+}
+
+.clock-readout-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 4px 0 10px;
+  padding: 6px 10px;
+  background: rgba(8, 7, 8, 0.75);
+  border: 1px solid var(--border-muted);
+  border-radius: 8px;
+}
+
+.digital-readout {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--gold-bright);
+}
+
+.readout-hint {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.clock-controls-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.btn-clock-adj {
+  padding: 7px 4px;
+  font-size: 0.76rem;
+  font-family: var(--font-mono);
+  background: rgba(34, 26, 22, 0.95);
+  color: var(--text-primary);
+  border: 1px solid var(--border-gold);
+  border-radius: 6px;
+}
+
+.btn-clock-adj:hover {
+  background: rgba(58, 43, 33, 0.95);
+  border-color: var(--gold-bright);
+}
+
+.btn-submit-clock {
+  width: 100%;
+  padding: 11px;
+}
+
+.clock-feedback {
+  min-height: 20px;
+  margin-top: 8px;
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.clock-feedback.error { color: #f27e82; }
+.clock-feedback.success { color: #82d49b; }
+
+/* Clue Journal */
+.journal-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.journal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.journal-header h3 {
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  color: var(--gold-bright);
+}
+
+.btn-hint {
+  font-size: 0.74rem;
+  padding: 4px 10px;
+}
+
+.clue-journal-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-height: 155px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.clue-journal-list li {
+  background: rgba(10, 9, 10, 0.72);
+  border-left: 2px solid var(--gold);
+  padding: 7px 9px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.clue-journal-list li strong {
+  display: block;
+  color: var(--gold-bright);
+  font-size: 0.76rem;
+  margin-bottom: 2px;
+}
+
+.clue-journal-list li.clue-empty {
+  border-left-color: var(--border-muted);
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.hint-display {
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: rgba(200, 155, 60, 0.1);
+  border: 1px dashed rgba(200, 155, 60, 0.45);
+  font-size: 0.8rem;
+  color: var(--gold-bright);
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   9. PAUSE MODAL / 10-12 END SCREENS
+   ========================================================================== */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(4, 4, 6, 0.84);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 400px;
+  background: linear-gradient(170deg, #1b1513 0%, #0d0c0e 100%);
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: var(--shadow-deep);
+}
+
+.modal-actions-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.stat-box {
+  background: rgba(11, 10, 11, 0.78);
+  border: 1px solid var(--border-muted);
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.stat-box strong {
+  font-family: var(--font-mono);
+  font-size: 1.18rem;
+  color: var(--gold-bright);
+}
+
+/* Game Over Eyes */
+.gameover-panel {
+  border-color: rgba(207, 42, 49, 0.55);
+  text-align: center;
+}
+
+.gameover-eyes {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  margin-bottom: 16px;
+}
+
+.gameover-eyes span {
+  width: 16px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--crimson-bright);
+  box-shadow: 0 0 18px 5px rgba(207, 42, 49, 0.85);
+}
+
+/* ==========================================================================
+   RESPONSIVE ADJUSTMENTS
+   ========================================================================== */
+
+@media (max-width: 1040px) {
+  .hud-bar {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .hud-right {
+    justify-content: space-between;
+  }
+
+  .gameplay-stage {
+    grid-template-columns: 1fr;
+  }
+
+  .puzzle-sidebar {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .clock-panel,
+  .journal-panel {
+    flex: 1 1 300px;
+  }
+}
+
+@media (max-width: 600px) {
+  .center-panel {
+    padding: 22px 18px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-row-split {
+    grid-template-columns: 1fr;
+  }
+}
