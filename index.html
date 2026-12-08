@@ -33,6 +33,109 @@
       </div>
     </section>
 
+    <!-- ================================================================
+         2. MAIN MENU
+         ================================================================ -->
+    <section id="screen-menu" class="screen" aria-label="Main Menu">
+      <canvas id="menu-bg-canvas" class="menu-bg-canvas" aria-hidden="true"></canvas>
+      <div class="menu-layout">
+        <header class="menu-header">
+          <span class="badge-id">G0233 â€¢ HORROR PUZZLE â€¢ DIFFICULTY: EASY</span>
+          <h1 class="brand-title xl">CLOCK ROOM</h1>
+          <p class="tagline">Listen to the ticking. Solve the hours before it reaches you.</p>
+        </header>
+
+        <nav class="menu-nav" aria-label="Primary Navigation">
+          <button id="btn-new-game" class="btn btn-primary" data-action="new-game">
+            <span class="btn-icon">ðŸ•°</span> New Game
+          </button>
+          <button id="btn-continue-game" class="btn btn-secondary" data-action="continue-game" disabled>
+            <span class="btn-icon">ðŸ”‘</span> Continue Game
+            <small id="continue-sublabel" class="btn-sublabel">(No saved progress)</small>
+          </button>
+          <button id="btn-level-select" class="btn btn-secondary" data-action="level-select">
+            <span class="btn-icon">ðŸšª</span> Level Selection
+          </button>
+          <button id="btn-how-to-play" class="btn btn-secondary" data-action="how-to-play">
+            <span class="btn-icon">ðŸ“œ</span> How to Play
+          </button>
+          <div class="menu-row-split">
+            <button id="btn-settings" class="btn btn-ghost" data-action="settings">
+              âš™ Settings &amp; Audio
+            </button>
+            <button id="btn-credits" class="btn btn-ghost" data-action="credits">
+              âœ¦ Credits
+            </button>
+          </div>
+        </nav>
+
+        <footer class="menu-footer">
+          <button id="btn-menu-mute" class="btn-pill" type="button">ðŸ”Š Sound: On</button>
+          <span class="footer-note">Use mouse or touch â€¢ Headphones recommended</span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         3. STORY INTRODUCTION
+         ================================================================ -->
+    <section id="screen-story" class="screen" aria-label="Story Introduction">
+      <div class="center-panel story-panel">
+        <p class="eyebrow">PROLOGUE â€” MIDNIGHT</p>
+        <h2 class="panel-title">The Locked Room of Hours</h2>
+        <div class="story-card">
+          <p id="story-paragraph-1" class="story-line">
+            Rain batters the shuttered windows of Blackwood Manor. You awaken inside an abandoned hall smelling of damp cedar, rust, and burnt wax.
+          </p>
+          <p id="story-paragraph-2" class="story-line">
+            The heavy oak door behind you is sealed by antique clockwork. Every room holds a frozen timepieceâ€”and a clue hidden among the shadows.
+          </p>
+          <p id="story-paragraph-3" class="story-line accent-red">
+            Worse still, you are not alone. With every passing secondâ€”and every wrong chimeâ€”an unseen presence draws closer through the dark.
+          </p>
+        </div>
+        <div class="panel-actions">
+          <button id="btn-story-back" class="btn btn-ghost">â† Main Menu</button>
+          <button id="btn-story-begin" class="btn btn-primary">Enter the Clock Room â†’</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         4. HOW TO PLAY
+         ================================================================ -->
+    <section id="screen-howto" class="screen" aria-label="How to Play">
+      <div class="center-panel wide-panel">
+        <p class="eyebrow">SURVIVAL GUIDE</p>
+        <h2 class="panel-title">How to Play</h2>
+        <div class="howto-grid">
+          <article class="howto-card">
+            <span class="step-num">01</span>
+            <h3>Search the Abandoned Room</h3>
+            <p>Move your lantern across the room and click glowing objects (paintings, mirrors, desks, books) to uncover time clues.</p>
+          </article>
+          <article class="howto-card">
+            <span class="step-num">02</span>
+            <h3>Set the Antique Clock</h3>
+            <p>Drag the <strong>Gold Hour</strong> or <strong>Crimson Minute</strong> hands directly on the clock faceâ€”or use the fine-tune buttons below it.</p>
+          </article>
+          <article class="howto-card">
+            <span class="step-num">03</span>
+            <h3>Ring the Chime</h3>
+            <p>Press <strong>Ring Chime</strong> to test your time. Correct times unlock brass seals; wrong chimes echo loudly and attract the entity!</p>
+          </article>
+          <article class="howto-card">
+            <span class="step-num">04</span>
+            <h3>Outlast the Unseen Threat</h3>
+            <p>Watch the <strong>Threat Meter</strong> and listen to your heartbeat. Solve all four levels before the presence reaches 100%. Need help? Use <em>Whisper Hint</em>.</p>
+          </article>
+        </div>
+        <div class="panel-actions">
+          <button id="btn-howto-back" class="btn btn-primary">Back</button>
+        </div>
+      </div>
+    </section>
+
   </div>
 </body>
 </html>
