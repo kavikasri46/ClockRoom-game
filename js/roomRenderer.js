@@ -278,7 +278,313 @@
       ctx.strokeStyle = 'rgba(200, 155, 60, 0.2)';
       ctx.lineWidth = 2;
 
+      ctx.beginPath();
+      for (let i = 0; i < teeth * 2; i++) {
+        const r = i % 2 === 0 ? radius : radius - 14;
+        const a = (i * Math.PI) / teeth;
+        const px = Math.cos(a) * r;
+        const py = Math.sin(a) * r;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
 
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.beginPath();
+      ctx.arc(0, 0, radius * 0.34, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    drawGrandfatherClockProp(ctx, cx, cy) {
+      ctx.save();
+      // Tall wooden cabinet
+      ctx.fillStyle = '#251710';
+      ctx.strokeStyle = '#4f3524';
+      ctx.lineWidth = 2;
+      ctx.fillRect(cx - 48, cy - 110, 96, 250);
+      ctx.strokeRect(cx - 48, cy - 110, 96, 250);
+
+      // Arched crown
+      ctx.beginPath();
+      ctx.arc(cx, cy - 110, 48, Math.PI, 0);
+      ctx.fill();
+      ctx.stroke();
+
+      // Glowing antique face
+      ctx.fillStyle = '#181410';
+      ctx.beginPath();
+      ctx.arc(cx, cy - 75, 32, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#c89b3c';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      // Pendulum glass window
+      ctx.fillStyle = '#0d0907';
+      ctx.fillRect(cx - 24, cy - 20, 48, 130);
+      ctx.strokeStyle = '#6e4e2a';
+      ctx.strokeRect(cx - 24, cy - 20, 48, 130);
+
+      // Gently swinging brass pendulum
+      const swing = Math.sin(this.time * 2.2) * 0.22;
+      ctx.save();
+      ctx.translate(cx, cy - 15);
+      ctx.rotate(swing);
+      ctx.strokeStyle = '#c89b3c';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(0, 95);
+      ctx.stroke();
+      ctx.fillStyle = '#e7c675';
+      ctx.beginPath();
+      ctx.arc(0, 98, 11, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+      ctx.restore();
+    }
+
+    drawEscapeDoor(ctx, W, H) {
+      const dx = W * 0.78;
+      const dy = H * 0.22;
+      const dw = 128;
+      const dh = H * 0.5;
+
+      ctx.save();
+      // Frame
+      ctx.fillStyle = '#140e0b';
+      ctx.fillRect(dx - 8, dy - 8, dw + 16, dh + 8);
+
+      if (this.level.id === 4) {
+        // Moonlight behind barred iron gate
+        ctx.fillStyle = '#1b1016';
+        ctx.fillRect(dx, dy, dw, dh);
+        ctx.strokeStyle = '#4e525a';
+        ctx.lineWidth = 5;
+        for (let bx = dx + 18; bx < dx + dw; bx += 22) {
+          ctx.beginPath();
+          ctx.moveTo(bx, dy);
+          ctx.lineTo(bx, dy + dh);
+          ctx.stroke();
+        }
+      } else {
+        // Heavy oak door
+        ctx.fillStyle = '#291a12';
+        ctx.fillRect(dx, dy, dw, dh);
+        ctx.strokeStyle = '#4a3121';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(dx, dy, dw, dh);
+        ctx.strokeRect(dx + 14, dy + 18, dw - 28, dh * 0.36);
+        ctx.strokeRect(dx + 14, dy + dh * 0.48, dw - 28, dh * 0.38);
+      }
+
+      // Brass Seal Indicators on the Door
+      for (let i = 0; i < this.totalSeals; i++) {
+        const unlocked = i < this.unlockedSeals;
+        const sx = dx + dw * 0.5 + (i - (this.totalSeals - 1) / 2) * 26;
+        const sy = dy + dh * 0.46;
+        ctx.fillStyle = unlocked ? '#e7c675' : '#3a1a1c';
+        ctx.strokeStyle = unlocked ? '#fff0c2' : '#8f161b';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(sx, sy, 9, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    drawHotspotObjects(ctx, W, H) {
+      for (const hs of this.level.hotspots) {
+        const cx = hs.x * W;
+        const cy = hs.y * H;
+        const rw = hs.w * W;
+        const rh = hs.h * H;
+        const x0 = cx - rw / 2;
+        const y0 = cy - rh / 2;
+
+        ctx.save();
+        if (hs.id.includes('portrait') || hs.id.includes('calendar')) {
+          // Wall frame (tilted if portrait)
+          ctx.translate(cx, cy);
+          ctx.rotate(hs.id.includes('portrait') ? -0.11 : 0.02);
+          ctx.fillStyle = hs.id.includes('calendar') ? '#d7ccb8' : '#211917';
+          ctx.strokeStyle = '#7c5d2c';
+          ctx.lineWidth = 4;
+          ctx.fillRect(-rw / 2, -rh / 2, rw, rh);
+          ctx.strokeRect(-rw / 2, -rh / 2, rw, rh);
+
+          if (hs.id.includes('portrait')) {
+            // Silhouette + eerie eyes
+            ctx.fillStyle = '#0e0b0b';
+            ctx.beginPath();
+            ctx.arc(0, -12, 18, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#c89b3c';
+            ctx.fillRect(-30, rh / 2 - 22, 60, 14);
+          } else {
+            // Red ink circles on calendar
+            ctx.strokeStyle = '#a31b21';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.arc(-16, -8, 12, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(16, 16, 12, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+        } else if (hs.id.includes('mirror')) {
+          ctx.fillStyle = '#1b232a';
+          ctx.strokeStyle = '#8b6a34';
+          ctx.lineWidth = 5;
+          ctx.fillRect(x0, y0, rw, rh);
+          ctx.strokeRect(x0, y0, rw, rh);
+          // Crack & ghost clock inside glass
+          ctx.strokeStyle = 'rgba(205, 224, 240, 0.45)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 28, 0, Math.PI * 2);
+          ctx.moveTo(x0 + 12, y0 + 14);
+          ctx.lineTo(cx + 8, cy + 12);
+          ctx.lineTo(x0 + rw - 10, y0 + rh - 18);
+          ctx.stroke();
+        } else if (hs.id.includes('bookshelf') || hs.id.includes('musicbox')) {
+          ctx.fillStyle = '#261811';
+          ctx.strokeStyle = '#4e3322';
+          ctx.lineWidth = 3;
+          ctx.fillRect(x0, y0, rw, rh);
+          ctx.strokeRect(x0, y0, rw, rh);
+          for (let row = 1; row <= 3; row++) {
+            const sy = y0 + (rh / 4) * row;
+            ctx.beginPath();
+            ctx.moveTo(x0, sy);
+            ctx.lineTo(x0 + rw, sy);
+            ctx.stroke();
+          }
+          // Books / Music box glint
+          ctx.fillStyle = '#8b2929';
+          ctx.fillRect(x0 + 14, y0 + 14, 14, 26);
+          ctx.fillStyle = '#c89b3c';
+          ctx.fillRect(x0 + 32, y0 + 18, 12, 22);
+        } else if (hs.id.includes('table') || hs.id.includes('desk') || hs.id.includes('ledger') || hs.id.includes('blueprint')) {
+          ctx.fillStyle = '#2d1c12';
+          ctx.strokeStyle = '#5a3a25';
+          ctx.lineWidth = 2.5;
+          ctx.fillRect(x0, y0 + 10, rw, 14);
+          ctx.strokeRect(x0, y0 + 10, rw, 14);
+          ctx.fillRect(x0 + 12, y0 + 24, 10, rh - 24);
+          ctx.fillRect(x0 + rw - 22, y0 + 24, 10, rh - 24);
+          // Open paper / journal on top
+          ctx.fillStyle = '#dfd3bd';
+          ctx.fillRect(cx - 26, y0 - 2, 52, 14);
+        } else if (hs.id.includes('watch')) {
+          ctx.fillStyle = '#c89b3c';
+          ctx.beginPath();
+          ctx.arc(cx, cy, 18, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#181410';
+          ctx.beginPath();
+          ctx.arc(cx, cy, 13, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (hs.id.includes('rune')) {
+          ctx.fillStyle = '#27262a';
+          ctx.strokeStyle = '#534f57';
+          ctx.lineWidth = 3;
+          ctx.fillRect(x0, y0, rw, rh);
+          ctx.strokeRect(x0, y0, rw, rh);
+          ctx.fillStyle = 'rgba(200, 155, 60, 0.7)';
+          ctx.font = 'bold 18px Georgia, serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('XII', cx, cy + 6);
+        }
+        ctx.restore();
+      }
+    }
+
+    drawThreatPresence(ctx, W, H) {
+      if (this.threat < 20) return;
+      const intensity = (this.threat - 20) / 80;
+
+      // Dark encroaching border shadows
+      const edgeGrad = ctx.createRadialGradient(W * 0.5, H * 0.5, W * (0.45 - intensity * 0.16), W * 0.5, H * 0.5, W * 0.65);
+      edgeGrad.addColorStop(0, 'rgba(0,0,0,0)');
+      edgeGrad.addColorStop(1, `rgba(18, 3, 5, ${0.25 + intensity * 0.62})`);
+      ctx.fillStyle = edgeGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Faint crimson eyes peering from the dark left corner when threat >= 58%
+      if (this.threat >= 58) {
+        const eyeAlpha = Math.min(0.95, (this.threat - 58) / 38);
+        const bob = Math.sin(this.time * 2.5) * 3;
+        ctx.save();
+        ctx.fillStyle = `rgba(220, 38, 46, ${eyeAlpha})`;
+        ctx.shadowColor = '#cf2a31';
+        ctx.shadowBlur = 14;
+        ctx.beginPath();
+        ctx.ellipse(68, 250 + bob, 6, 3, 0, 0, Math.PI * 2);
+        ctx.ellipse(90, 250 + bob, 6, 3, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    drawHotspotOverlays(ctx, W, H) {
+      const pulse = 0.55 + Math.sin(this.time * 3.4) * 0.3;
+      for (const hs of this.level.hotspots) {
+        const cx = hs.x * W;
+        const cy = hs.y * H;
+        const rw = hs.w * W;
+        const rh = hs.h * H;
+        const x0 = cx - rw / 2;
+        const y0 = cy - rh / 2;
+
+        const isHovered = this.hoveredHotspotId === hs.id;
+        const isFound = this.discoveredIds.has(hs.id);
+
+        ctx.save();
+        ctx.strokeStyle = isHovered
+          ? 'rgba(231, 198, 117, 0.95)'
+          : isFound
+          ? 'rgba(130, 212, 155, 0.45)'
+          : `rgba(200, 155, 60, ${0.42 * pulse + 0.2})`;
+        ctx.lineWidth = isHovered ? 2.5 : 1.5;
+        ctx.setLineDash(isHovered ? [] : [5, 5]);
+        ctx.strokeRect(x0, y0, rw, rh);
+        ctx.restore();
+
+        // Compact readable pill badge
+        const badgeText = isFound ? `✓ ${hs.label}` : `? ${hs.label}`;
+        ctx.save();
+        ctx.font = '600 12px "Segoe UI", sans-serif';
+        const textWidth = ctx.measureText(badgeText).width;
+        const bw = textWidth + 16;
+        const bh = 22;
+        const bx = Math.max(8, Math.min(W - bw - 8, cx - bw / 2));
+        const by = Math.max(8, y0 - 28);
+
+        ctx.fillStyle = isHovered ? 'rgba(40, 28, 18, 0.96)' : 'rgba(12, 10, 11, 0.84)';
+        ctx.strokeStyle = isFound ? '#6ec289' : isHovered ? '#e7c675' : 'rgba(200, 155, 60, 0.55)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        if (typeof ctx.roundRect === 'function') {
+          ctx.roundRect(bx, by, bw, bh, 6);
+        } else {
+          ctx.rect(bx, by, bw, bh);
+        }
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = isFound ? '#a6ebc0' : '#f3e7ce';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(badgeText, bx + bw / 2, by + bh / 2);
+        ctx.restore();
+      }
+    }
   }
+
   global.RoomRenderer = RoomRenderer;
 })(window);
