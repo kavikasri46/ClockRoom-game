@@ -136,6 +136,128 @@
       </div>
     </section>
 
+    <!-- ================================================================
+         5. LEVEL SELECTION
+         ================================================================ -->
+    <section id="screen-levels" class="screen" aria-label="Level Selection">
+      <div class="center-panel wide-panel">
+        <p class="eyebrow">FOUR CHAMBERS OF TIME</p>
+        <h2 class="panel-title">Level Selection</h2>
+        <div id="level-cards-container" class="level-grid">
+          <!-- Populated dynamically by game.js -->
+        </div>
+        <div class="panel-actions">
+          <button id="btn-levels-back" class="btn btn-ghost">â† Main Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         6. SETTINGS & SOUND CONTROLS
+         ================================================================ -->
+    <section id="screen-settings" class="screen" aria-label="Settings">
+      <div class="center-panel settings-panel">
+        <p class="eyebrow">CONFIGURATION</p>
+        <h2 class="panel-title">Settings &amp; Sound Controls</h2>
+
+        <div class="settings-list">
+          <div class="setting-row">
+            <label for="slider-master">Master Volume <span id="val-master">75%</span></label>
+            <input id="slider-master" type="range" min="0" max="100" value="75" />
+          </div>
+          <div class="setting-row">
+            <label for="slider-ambience">Horror Ambience <span id="val-ambience">65%</span></label>
+            <input id="slider-ambience" type="range" min="0" max="100" value="65" />
+          </div>
+          <div class="setting-row">
+            <label for="slider-sfx">Clock &amp; SFX <span id="val-sfx">85%</span></label>
+            <input id="slider-sfx" type="range" min="0" max="100" value="85" />
+          </div>
+
+          <div class="setting-toggle">
+            <div>
+              <strong>Mute All Audio</strong>
+              <p>Silence ambience, ticking, and effects.</p>
+            </div>
+            <input id="chk-mute" type="checkbox" class="toggle-switch" />
+          </div>
+
+          <div class="setting-toggle">
+            <div>
+              <strong>Subtle Camera Shake</strong>
+              <p>Shake viewport when threat approaches or wrong bells toll.</p>
+            </div>
+            <input id="chk-shake" type="checkbox" class="toggle-switch" checked />
+          </div>
+
+          <div class="setting-toggle">
+            <div>
+              <strong>Reduced Light Flicker</strong>
+              <p>Tone down lightning/lamp flicker for eye comfort.</p>
+            </div>
+            <input id="chk-reduced-flicker" type="checkbox" class="toggle-switch" />
+          </div>
+
+          <div class="setting-toggle">
+            <div>
+              <strong>Allow Whisper Hints</strong>
+              <p>Display an optional hint button inside each puzzle room.</p>
+            </div>
+            <input id="chk-hints" type="checkbox" class="toggle-switch" checked />
+          </div>
+        </div>
+
+        <div class="settings-danger-zone">
+          <button id="btn-reset-progress" class="btn btn-danger-outline">Reset Saved Progress</button>
+          <span id="reset-confirm-msg" class="reset-msg"></span>
+        </div>
+
+        <div class="panel-actions">
+          <button id="btn-settings-test-sfx" class="btn btn-secondary">ðŸ”” Test Chime</button>
+          <button id="btn-settings-back" class="btn btn-primary">Save &amp; Back</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         7. CREDITS SCREEN
+         ================================================================ -->
+    <section id="screen-credits" class="screen" aria-label="Credits">
+      <div class="center-panel credits-panel">
+        <p class="eyebrow">COLLEGE GAME DEVELOPMENT PROJECT</p>
+        <h2 class="panel-title">Credits â€” G0233</h2>
+        <div class="credits-box">
+          <div class="credit-item">
+            <span class="credit-role">Game Title &amp; ID</span>
+            <span class="credit-val">CLOCK ROOM (G0233)</span>
+          </div>
+          <div class="credit-item">
+            <span class="credit-role">Genre &amp; Difficulty</span>
+            <span class="credit-val">Atmospheric Horror / Clock Puzzle â€¢ Easy</span>
+          </div>
+          <div class="credit-item">
+            <span class="credit-role">Core Architecture</span>
+            <span class="credit-val">HTML5 Canvas, CSS3, Vanilla JS, Web Audio API</span>
+          </div>
+          <div class="credit-item">
+            <span class="credit-role">Audio Synthesis</span>
+            <span class="credit-val">100% Procedural Web Audio Horror Engine</span>
+          </div>
+          <div class="credit-item">
+            <span class="credit-role">Visual Art &amp; UI</span>
+            <span class="credit-val">Custom 2D Canvas Room &amp; Antique Timepiece Renderer</span>
+          </div>
+          <div class="credit-item">
+            <span class="credit-role">Repository</span>
+            <span class="credit-val">kavikasri46/ClockRoom-game</span>
+          </div>
+        </div>
+        <div class="panel-actions">
+          <button id="btn-credits-back" class="btn btn-primary">â† Back to Menu</button>
+        </div>
+      </div>
+    </section>
+
   </div>
 </body>
 </html>
